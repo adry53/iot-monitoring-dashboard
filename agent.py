@@ -167,7 +167,7 @@ def generate_code(task):
         "--no-analytics",
         "--no-auto-commits",
         "--no-dirty-commits",
-        "--yes-always",
+        "--yes-always", "--no-lint",
         "--read", str(CONTEXT),
         "--message", task,
         *SOURCE_FILES,
@@ -220,7 +220,7 @@ def main():
         "arduino/movement -> {'roll': float, 'pitch': float, 'yaw': float}; "
         "arduino/buttons -> {'A': bool, 'B': bool, 'C': bool}."
         "\nUse threading.Lock() for shared sensor state."
-        "\nDo NOT connect to MQTT broker during module import so pytest runs offline."
+        "\nUse render_template_string (no external HTML files), mqtt.CallbackAPIVersion.VERSION2, and host='0.0.0.0' port=5000.""\nIn test_app.py use app.test_client() (never requests) and never use placeholder comments like // entire file content.""\nDo NOT connect to MQTT broker during module import so pytest runs offline."
     )
 
     prompt = (
@@ -282,3 +282,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
