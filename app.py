@@ -54,7 +54,7 @@ def start_mqtt():
     mqttc.on_disconnect = on_disconnect
     mqttc.on_message = on_message
     mqttc.reconnect_delay_set(1, 30)
-    mqttc.connect('192.168.232.253', 1883, 60)
+    mqttc.connect_async('192.168.232.253', 1883, 60)
     mqttc.loop_start()
 
 @app.route('/')
