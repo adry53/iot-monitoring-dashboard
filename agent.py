@@ -167,7 +167,7 @@ def generate_code(task):
         "--no-analytics",
         "--no-auto-commits",
         "--no-dirty-commits",
-        "--yes-always", "--no-lint",
+        "--yes-always",
         "--read", str(CONTEXT),
         "--message", task,
         *SOURCE_FILES,
@@ -282,4 +282,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
 
